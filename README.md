@@ -1,5 +1,7 @@
 # Schiff oder Lkw: Wem gehört der Stapelkran? – Streamlit-Demo
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-kai-schiff-lkw-demo.streamlit.app/)**
+
 Fünftes Stück der Reihe zum Containerterminal, nach [Wie viele Fahrzeuge braucht eine Brücke?](https://sebastianhanisch-kai-entkopplung-demo.streamlit.app/),
 [Zählen oder rechnen](https://sebastianhanisch-kai-zuteilung-demo.streamlit.app/), [Vorab auslagern](https://sebastianhanisch-kai-vorab-demo.streamlit.app/) und
 [Freiheit in der Ladefolge](https://sebastianhanisch-kai-ladefolge-demo.streamlit.app/).
