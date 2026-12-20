@@ -172,8 +172,8 @@ def test_f4_loeschen_schiff_vor_land_ist_rueckstau(d, text, seite):
     loeschen = [e for e in EINST if e[0] == "loeschen"]
     s = sorted(round(m(d, e, 2, "S", "kran")) for e in loeschen)
     assert (s[0], s[1], s[-1]) == (613, 2440, 3303)
-    da(text, "(2 440 bis 3 303 s; ATT mit 3 Fahrzeugen: 613 s) aus einem Rückstau vor den Landplätzen schon bei Last*")
-    da(seite, "Beim Löschen kommen die hohen Wartezeiten bei „Schiff vor Land“ aus einem Rückstau vor den Landplätzen schon bei Last*")
+    da(text, "(2 440 bis 3 303 s; ATT mit 3 Fahrzeugen: 613 s) schon bei Last* ein Zeichen von Überlast (Rückstau vor den Landplätzen)")
+    da(seite, "Beim Löschen sind die hohen Wartezeiten bei „Schiff vor Land“ schon bei Last* ein Zeichen von Überlast (Rückstau vor den Landplätzen)")
     for e in loeschen:
         if (e[1], e[2]) == ("ATT", 3):
             assert stau(d, e, 2, "S") < 2 * stau(d, e, 2, "A")          # dort nur ein kleiner Stau: die Ausnahme in der README
@@ -196,9 +196,9 @@ def test_grenzen_ueberlast_haengt_von_der_regel_ab(d, text, seite):
             for r in ("A", "L"):
                 assert stau(d, e, 4, r) < 1.1 * stau(d, e, la, r) + 5, (e, r)             # Löschen, Last 4: kein Rückstau über Last* hinaus
     assert all(stau(d, e, 2, "S") > 5 * stau(d, e, 2, "A") for e in loeschen)
-    da(text, "Bei „Schiff vor Land“ ist das Löschen schon bei Last* überlastet (ATT mit 3 Fahrzeugen ausgenommen), das Laden bei Last 8",
+    da(text, "Bei „Schiff vor Land“ zeigt das Löschen schon bei Last* einen Rückstau vor den Landplätzen (ATT mit 3 Fahrzeugen ausgenommen), das Laden bei Last 8, gedeutet als Überlast",
        "Bei „Älteste zuerst“ und „Land vor Schiff“ gibt es beim Löschen mit Last 4 keinen Rückstau vor den Landplätzen und bei Last 8 nur einen kleinen")
-    da(seite, "Bei „Schiff vor Land“ ist das Löschen schon bei Last*, das Laden bei Last 8 überlastet", "gibt es beim Löschen mit Last 4 keinen Rückstau vor den Landplätzen und bei Last 8 nur einen kleinen",
+    da(seite, "Bei „Schiff vor Land“ zeigt das Löschen schon bei Last* einen Rückstau vor den Landplätzen, das Laden bei Last 8, gedeutet als Überlast", "gibt es beim Löschen mit Last 4 keinen Rückstau vor den Landplätzen und bei Last 8 nur einen kleinen",
        "Bei Überlast (bei „Schiff vor Land“ beim Löschen schon bei Last*, beim Laden bei Last 8)")
 
 
@@ -254,7 +254,7 @@ def test_f8_knie_bei_schiff_vor_land_nur_in_der_verweilzeit(d, text, seite):
     verweil = [m(d, e, 8, "S", "verweil") / m(d, e, STERN[e[0]], "S", "verweil") for e in EINST]
     assert not any(x >= 3 for x in kran) and sum(x >= 3 for x in verweil) == 11
     satz = ("Bei „Schiff vor Land“ ist die Verweilzeit bei Last 8 das %s- bis %s-fache der bei Last* (mindestens das Dreifache in 11 von 12), die Wartezeit auf den Kran das %s- bis %s-fache: "
-            "Ein Knie zeigt sich dort nur in der Verweilzeit" % (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))))
+            "Eine Verlängerung zeigt sich dort nur in der Verweilzeit (bei Überlast zum Teil an die Lauflänge gebunden)" % (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))))
     da(text, satz, "(bei „Älteste zuerst“, Wartezeit auf den Kran)")
     da(seite, satz, "(bei „Älteste zuerst“, Wartezeit auf den Kran)")
     assert (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))) == ("2,8", "5,6", "0,6", "2,1")

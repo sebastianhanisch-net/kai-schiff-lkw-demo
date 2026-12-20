@@ -287,7 +287,7 @@ def verfehlt(d) -> list:
          % (n - r7["n_klein"], n, C.REGEL_NAME["L"], r7["l_kleiner"], n, C.REGEL_NAME["S"], _spanne([l for _, l in r7["c"]], 0), _spanne([s for s, _ in r7["c"]], 0))),
         ("F8", "Überlast hat ein Knie: Bei Last 8 ist die Lkw-Wartezeit mindestens das Dreifache der bei Last*.",
          "In %d von %d Einstellungen; das Verhältnis liegt zwischen %s und %s (bei „%s“, Wartezeit auf den Kran). Bei „%s“ ist die Verweilzeit bei Last 8 das %s- bis %s-fache der bei Last* "
-         "(mindestens das Dreifache in %d von %d), die Wartezeit auf den Kran das %s- bis %s-fache: Ein Knie zeigt sich dort nur in der Verweilzeit."
+         "(mindestens das Dreifache in %d von %d), die Wartezeit auf den Kran das %s- bis %s-fache: Eine Verlängerung zeigt sich dort nur in der Verweilzeit (bei Überlast zum Teil an die Lauflänge gebunden)."
          % (r8["n"], n, K(min(r8["verhaeltnis"])), K(max(r8["verhaeltnis"])), C.REGEL_NAME["A"], C.REGEL_NAME["S"], K(min(r8s["verweil"])), K(max(r8s["verweil"])),
             r8s["n_verweil"], n, K(min(r8s["kran"])), K(max(r8s["kran"])))),
         ("F9", "Die Fahrzeugfrage verschiebt sich: Der Gewinn von 6 gegen 3 Fahrzeuge je Brücke ist bei Last* um mindestens 1 Pp kleiner als ohne Landlast.",

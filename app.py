@@ -274,7 +274,7 @@ st.markdown("---")
 
 st.subheader("🔬 Wer zahlt?")
 st.caption("Jede Regel ein Punkt, für %s, %s, %d Fahrzeuge je Brücke, Last %d (Mittel über %d Zufalls-Seeds). Weiter links ist besser für das Schiff (weniger Umschlag verloren), tiefer "
-           "besser für den Lkw (kürzere Wartezeit). Beim Löschen kommen die hohen Wartezeiten bei „Schiff vor Land“ aus einem Rückstau vor den Landplätzen schon bei Last*; sie sind an die Lauflänge gebunden." % (C.BETRIEB_NAME[betrieb], C.BAUART_KURZ[bauart], fahrzeuge, last_ref, len(C.MESS_SEEDS)))
+           "besser für den Lkw (kürzere Wartezeit). Beim Löschen sind die hohen Wartezeiten bei „Schiff vor Land“ schon bei Last* ein Zeichen von Überlast (Rückstau vor den Landplätzen); sie sind zum Teil an die Lauflänge gebunden." % (C.BETRIEB_NAME[betrieb], C.BAUART_KURZ[bauart], fahrzeuge, last_ref, len(C.MESS_SEEDS)))
 punkte = [(r, u.verlust(daten, e_ref, last_ref, r), _m(e_ref, last_ref, r, "kran")) for r in C.REGELN]
 st.plotly_chart(vis.zahlt(punkte), width="stretch", key="zahlt")
 art, text = u.verdict_zahlt(u.f3(daten), u.f4(daten))
@@ -298,7 +298,7 @@ st.markdown("---")
 # --- Experiment 4 --------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Überlast")
-st.caption("Wartezeit der Lkw auf den Kran und Verlust an Umschlag (gegen Last 0) über der Last, je Regel eine Linie, für %s, %s, %d Fahrzeuge je Brücke. Bei Überlast (bei „Schiff vor Land“ beim Löschen schon bei Last*, beim Laden bei Last 8) sind die Lkw-Mittel an "
+st.caption("Wartezeit der Lkw auf den Kran und Verlust an Umschlag (gegen Last 0) über der Last, je Regel eine Linie, für %s, %s, %d Fahrzeuge je Brücke. Bei Überlast (bei „Schiff vor Land“ beim Löschen schon bei Last*, beim Laden bei Last 8) sind die Lkw-Mittel zum Teil an "
            "die Lauflänge gebunden (es kommen Lkw, solange das Schiff arbeitet): Sie sind keine Werte eines Gleichgewichts." % (C.BETRIEB_NAME[betrieb], C.BAUART_KURZ[bauart], fahrzeuge))
 je4 = {r: {la: (_m(e_ref, la, r, "kran"), u.verlust(daten, e_ref, la, r)) for la in C.LASTEN[1:]} for r in C.REGELN}
 st.plotly_chart(vis.ueberlast(je4), width="stretch", key="ueberlast")
@@ -358,7 +358,7 @@ st.markdown(
 | **Landzone, 30 s Positionieren, Landplätze, Anteil der Abholungen** sind Annahmen ohne Beleg | Ihre Wirkung zeigt „Wie sicher sind die Annahmen?“ (je eine Änderung); mehrere zugleich sind nicht gerechnet. |
 | **Nicht unterbrechend, ein Kran je Block** | Ein laufender Auftrag wird nie abgebrochen; zwei Kräne je Block, ein Fernbediener oder eine Reihenfolge nach Fristen sind nicht untersucht. |
 | **Kein Tor, keine Termine, kein Vorab, keine Freiheit in der Ladefolge** | Ob Vorab oder Freiheit die Landlast auffangen, ist nicht gemessen. |
-| **Überlast:** Bei „Schiff vor Land“ ist das Löschen schon bei Last*, das Laden bei Last 8 überlastet; dort sind die Lkw-Mittel an die Lauflänge gebunden | Es sind keine Werte eines Gleichgewichts. Bei „Älteste zuerst“ und „Land vor Schiff“ gibt es beim Löschen mit Last 4 keinen Rückstau vor den Landplätzen und bei Last 8 nur einen kleinen. |
+| **Überlast:** Bei „Schiff vor Land“ zeigt das Löschen schon bei Last* einen Rückstau vor den Landplätzen, das Laden bei Last 8, gedeutet als Überlast; dort sind die Lkw-Mittel zum Teil an die Lauflänge gebunden | Es sind keine Werte eines Gleichgewichts; Überlast ist hier eine Deutung des Rückstaus, keine eigene Messgröße. Bei „Älteste zuerst“ und „Land vor Schiff“ gibt es beim Löschen mit Last 4 keinen Rückstau vor den Landplätzen und bei Last 8 nur einen kleinen. |
 | **Hohe Auslastung:** Last* ist so gewählt, dass der Kran stark, aber nicht dauernd belegt ist | Die Aussagen „bei Last*“ gelten für diese hohe Auslastung, nicht für ein ruhiges Terminal. |
 | **Keine Verklemmung gefunden, bewiesen ist nichts** | In den vorgerechneten %s Läufen kam keine vor; eine gezielte Suche vor dem Bau mit anderen Zufalls-Seeds (liegt nicht in dieser Demo) fand auch keine. |
 """.replace("%s", ev.tausend(u.f11(daten)["laeufe"]))
