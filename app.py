@@ -74,6 +74,17 @@ kostet die Landlast den Umschlag am Schiff, und wer zahlt, wenn eine Regel entsc
 """ % (STUECK_1, STUECK_2, STUECK_3, STUECK_4)
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schiff-oder-lkw-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Am Stapelkran eines Lagerblocks treffen zwei Arten von Aufträgen zusammen: Schiffsaufträge, bei denen Container aus dem Stapel zur Brücke gebracht oder von dort in den Stapel gestellt werden, und Aufträge von Lkw, die einen Container abholen oder anliefern. Beide brauchen denselben Kran, und der Kran bricht nichts ab, was er begonnen hat. Wird er frei und warten beide, entscheidet eine Vorrangregel, wer als Nächstes dran ist. Wer bevorzugt wird, gewinnt, und der andere zahlt. Die Demo misst, wie viel Tempo am Schiff (Umschlag: Container je Stunde und Brücke) der Lkw-Verkehr kostet, wer bei welcher Regel zahlt und ob eine Mischregel ein guter Kompromiss ist. Alle Anlagenwerte sind ausgedacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/schiff-oder-lkw-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Anlage", expanded=True):
     st.markdown(
         """
@@ -371,7 +382,26 @@ st.markdown(_tabelle(["Erwartung", "Messung", "Aussage"], [[erw, bef, k] for k, 
 
 st.markdown("---")
 
-with st.expander("📐 Modellbeschreibung (Skizze)"):
+with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/schiff-oder-lkw-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Brücken, die ihre Container bewegen, und Lkw, die denselben Stapelkran brauchen. Gesucht ist, wer den Kran bei welcher Regel als Nächstes bekommt und wie schnell die letzte Brücke dabei fertig wird.
+
+| Symbol | Bedeutung |
+|---|---|
+| $U$ | Umschlag je Brückenstunde: 500 Container geteilt durch die Stunden, bis die letzte Brücke fertig ist |
+| $b$, $T_b$ | eine Brücke bzw. der Zeitpunkt, zu dem Brücke $b$ ihren 500. Container fertig hat |
+| $3600\,\text{s}$ | eine Stunde in Sekunden |
+| $t$ | Zeitpunkt, zu dem der Kran frei wird und die Regel entscheidet |
+| $s$, $l$ | Bereitzeit des wählbaren Schiffsauftrags bzw. Lkw-Auftrags (ab da wartet er auf den Kran) |
+| $t - s$, $t - l$ | bisherige Wartezeit des Schiffsauftrags bzw. des Lkw-Auftrags |
+| S, L, Ä, G½, G2 | die fünf Regeln: Schiff vor Land, Land vor Schiff, Älteste zuerst, schiffsnahe und landnahe Mischung |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/schiff-oder-lkw-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 Dies ist eine Skizze; sie nennt die wesentlichen Werte, nicht jede Ablaufregel. Zeit läuft ereignisgesteuert in ganzen Millisekunden. Die Seeseite (Anlage, Fahrzeiten, Brücke,
