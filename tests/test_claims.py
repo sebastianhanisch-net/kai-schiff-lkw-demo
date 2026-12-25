@@ -254,7 +254,7 @@ def test_f8_knie_bei_schiff_vor_land_nur_in_der_verweilzeit(d, text, seite):
     verweil = [m(d, e, 8, "S", "verweil") / m(d, e, STERN[e[0]], "S", "verweil") for e in EINST]
     assert not any(x >= 3 for x in kran) and sum(x >= 3 for x in verweil) == 11
     satz = ("Bei „Schiff vor Land“ ist die Verweilzeit bei Last 8 das %s- bis %s-fache der bei Last* (mindestens das Dreifache in 11 von 12), die Wartezeit auf den Kran das %s- bis %s-fache: "
-            "Eine Verlängerung zeigt sich dort nur in der Verweilzeit (bei Überlast zum Teil an die Lauflänge gebunden)" % (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))))
+            "Das Dreifache erreicht dort nur die Verweilzeit, nicht die Wartezeit auf den Kran (die Verweilzeit ist bei Überlast zum Teil an die Lauflänge gebunden)" % (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))))
     da(text, satz, "(bei „Älteste zuerst“, Wartezeit auf den Kran)")
     da(seite, satz, "(bei „Älteste zuerst“, Wartezeit auf den Kran)")
     assert (k(min(verweil)), k(max(verweil)), k(min(kran)), k(max(kran))) == ("2,8", "5,6", "0,6", "2,1")
@@ -302,12 +302,12 @@ def bootstrap(d, b, wiederholungen=2000, zufall=1):
 
 
 def test_f10a_schwelle_liegt_in_der_streuung(d, text, seite):
-    """Beim Laden 9,9 % gegen die Schwelle 10 %: Das Intervall über die Zufalls-Seeds enthält die Schwelle, beim Löschen ist die Streuung ebenfalls groß."""
+    """Beim Laden 9,9 %, beim Löschen 8,0 % gegen die Schwelle 10 %: Beide Intervalle über die Zufalls-Seeds enthalten die Schwelle."""
     laden, loeschen = bootstrap(d, "laden"), bootstrap(d, "loeschen")
-    assert laden[0] < 10 < laden[1] and loeschen[1] - loeschen[0] > 4
+    assert laden[0] < 10 < laden[1] and loeschen[0] < 10 < loeschen[1]
     ausgabe = (k(laden[0]), k(laden[1]), k(loeschen[0]), k(loeschen[1]))
     assert ausgabe == ("7,5", "12,3", "5,3", "11,0")
-    satz = "(Bootstrap-Intervall, 95 %%, über die Zufalls-Seeds: Laden %s bis %s %%, Löschen %s bis %s %%); die Schwelle von 10 %% liegt beim Laden innerhalb der Streuung" % ausgabe
+    satz = "(Bootstrap-Intervall, 95 %%, über die Zufalls-Seeds: Laden %s bis %s %%, Löschen %s bis %s %%); die Schwelle von 10 %% liegt in beiden Betrieben innerhalb der Streuung" % ausgabe
     da(text, satz)
     da(seite, satz)
     da(text, "um 9,9 % (Laden) und 8,0 % (Löschen), bei deutlicher Streuung (siehe F10a)", "(beim Laden knapp: 9,9 % gegen die Schwelle von 10 %)")

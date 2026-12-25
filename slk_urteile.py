@@ -273,6 +273,8 @@ def verfehlt(d) -> list:
     r8s = f8_schiff_vor_land(d)
     laden_lo, laden_hi = streuung_f10(d, "laden")
     loe_lo, loe_hi = streuung_f10(d, "loeschen")
+    drin = [wann for wann, lo, hi in (("beim Laden", laden_lo, laden_hi), ("beim Löschen", loe_lo, loe_hi)) if lo <= 10 <= hi]        # Intervalle, die die Schwelle enthalten
+    wo = "in beiden Betrieben" if len(drin) == 2 else "".join(drin)
     g_abstand = {r: [z[r][0] for z in r6["je"].values()] for r in ("G½", "G2")}
     g_lkw = {r: [100 * z[r][1] for z in r6["je"].values()] for r in ("G½", "G2")}
     unterschied = [g0 - gl for g0, gl in r9["je"].values()]
@@ -287,7 +289,7 @@ def verfehlt(d) -> list:
          % (n - r7["n_klein"], n, C.REGEL_NAME["L"], r7["l_kleiner"], n, C.REGEL_NAME["S"], _spanne([l for _, l in r7["c"]], 0), _spanne([s for s, _ in r7["c"]], 0))),
         ("F8", "Überlast hat ein Knie: Bei Last 8 ist die Lkw-Wartezeit mindestens das Dreifache der bei Last*.",
          "In %d von %d Einstellungen; das Verhältnis liegt zwischen %s und %s (bei „%s“, Wartezeit auf den Kran). Bei „%s“ ist die Verweilzeit bei Last 8 das %s- bis %s-fache der bei Last* "
-         "(mindestens das Dreifache in %d von %d), die Wartezeit auf den Kran das %s- bis %s-fache: Eine Verlängerung zeigt sich dort nur in der Verweilzeit (bei Überlast zum Teil an die Lauflänge gebunden)."
+         "(mindestens das Dreifache in %d von %d), die Wartezeit auf den Kran das %s- bis %s-fache: Das Dreifache erreicht dort nur die Verweilzeit, nicht die Wartezeit auf den Kran (die Verweilzeit ist bei Überlast zum Teil an die Lauflänge gebunden)."
          % (r8["n"], n, K(min(r8["verhaeltnis"])), K(max(r8["verhaeltnis"])), C.REGEL_NAME["A"], C.REGEL_NAME["S"], K(min(r8s["verweil"])), K(max(r8s["verweil"])),
             r8s["n_verweil"], n, K(min(r8s["kran"])), K(max(r8s["kran"])))),
         ("F9", "Die Fahrzeugfrage verschiebt sich: Der Gewinn von 6 gegen 3 Fahrzeuge je Brücke ist bei Last* um mindestens 1 Pp kleiner als ohne Landlast.",
@@ -295,7 +297,7 @@ def verfehlt(d) -> list:
         ("F10a", "Ein Spitzenprofil der Ankünfte verlängert die Lkw-Wartezeit bei „%s“ um mindestens 10 %%." % C.REGEL_NAME["A"],
          "Es verlängert sie beim Laden um %s %% und beim Löschen um %s %% (Bootstrap-Intervall, 95 %%, über die Zufalls-Seeds: Laden %s bis %s %%, Löschen %s bis %s %%)%s"
          % (K(r10["mehr"]["laden"]), K(r10["mehr"]["loeschen"]), K(laden_lo), K(laden_hi), K(loe_lo), K(loe_hi),
-            "; die Schwelle von 10 % liegt beim Laden innerhalb der Streuung." if laden_lo <= 10 <= laden_hi else ".")),
+            "; die Schwelle von 10 %% liegt %s innerhalb der Streuung." % wo if drin else ".")),
         ("Schranke", "Kein Lauf dauert länger als 36 Stunden.",
          "Der längste Lauf dauert %s h. Die Schranke ist auf %d h angehoben (kein Lauf erreicht sie); sie war nur eine Annahme zum Erkennen eines Stillstands." % (K(r11["laengster"]), C.LAUFLAENGE_H)),
     ]
